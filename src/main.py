@@ -1,5 +1,5 @@
 import tkinter as tk
-from .game_logic import check_winner
+from .game_logic import check_winner,check_draw
 root=tk.Tk()
 root.title("Tic-Tac-Toe Game")
 root.geometry("500x700")
@@ -27,8 +27,11 @@ def handle_click(button,r,c):
     )
     board[r][c]=current_player
     winner_status=check_winner(board)
-    if winner_status != None:
-        turn_label.config(text=f"Player {current_player} Won")
+    if winner_status is not None:
+        turn_label.config(text=f"Player {winner_status} Won")
+        game_over=True
+    elif check_draw(board):
+        turn_label.config(text="It's a Draw")
         game_over=True
     elif current_player=="X":
         current_player="O"
