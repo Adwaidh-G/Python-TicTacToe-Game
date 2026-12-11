@@ -40,6 +40,7 @@ def handle_click(button,r,c):
         current_player="X"
         turn_label.config(text=f"Player {current_player} turn")
     print(board)
+buttons=[]
 for row in range(3):
     for col in range(3):
         button=tk.Button(
@@ -55,31 +56,18 @@ for row in range(3):
             padx=5,
             pady=5
         )
+        buttons.append(button)
         button.config(command=lambda b=button,r=row,c=col: handle_click(b,r,c))
 def restart_button():
-    global current_player,game_over,board
+    global current_player,game_over
     current_player="X"
     game_over=False
     turn_label.config(text=f"Player {current_player} turn")
-    buttons=[]
+    
     for row in range(3):
         for col in range(3):
             board[row][col]=""
-            button=tk.Button(
-                        board_frame,
-                        text="",
-                        font=("Ariel",24,"bold"),
-                        width=5,
-                        height=2,
-                    )
-            button.grid(
-                        row=row,
-                        column=col,
-                        padx=5,
-                        pady=5
-                    )
-            buttons.append(button)
-            button.config(command=lambda b=button,r=row,c=col: handle_click(b,r,c))
+            
     for button in buttons:
         button.config(text="",state="normal")
 restart_button=tk.Button(
